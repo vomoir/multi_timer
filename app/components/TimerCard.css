@@ -1,0 +1,62 @@
+.timer-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  height: 100%;
+  cursor: pointer;
+}
+
+.time-display {
+  font-family: 'Courier New', monospace;
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  width: 8ch; /* roughly matches 8 characters */
+  text-align: right;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.time-display.pulse {
+  transform: scale(1.05);
+}
+
+.time-display.flip {
+  transform: rotateX(180deg);
+}
+.control-button {
+  font-size: 1.5rem;
+  padding: 1rem 2rem;
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.control-button:hover {
+  background: #009624;
+}
+
+.timer-input {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  width: 80%;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.attempts-log {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}

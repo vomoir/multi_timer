@@ -18,7 +18,7 @@
   text-align: center;
   display: inline-block;
   width: 8ch; /* roughly matches 8 characters */
-  text-align: right;
+  text-align: center;
   transition:
     transform 0.3s ease,
     opacity 0.3s ease;

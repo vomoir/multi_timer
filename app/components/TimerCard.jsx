@@ -60,7 +60,6 @@ const TimerCard = ({ onExport }) => {
   useEffect(() => {
     if (isRunning) {
       setTimeDisplayClass('pulse');
-      setFlipClass('flip');
       const timeout = setTimeout(() => setTimeDisplayClass(''), 100);
       return () => clearTimeout(timeout);
     }
@@ -75,13 +74,7 @@ const TimerCard = ({ onExport }) => {
         placeholder="Rider Name"
         className="timer-input"
       />
-      {/* <input
-        type="text"
-        value={trackName}
-        onChange={(e) => setTrackName(e.target.value)}
-        placeholder="Track Name"
-        className="timer-input"
-      /> */}
+
       <div className={`time-display ${timeDisplayClass} ${flipClass}`}>
         {formatTime(elapsed)}
       </div>

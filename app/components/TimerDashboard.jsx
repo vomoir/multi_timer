@@ -30,25 +30,34 @@ const TimerDashboard = () => {
   };
 
   return (
-    <div>
-      <button onClick={() => setRiders([...riders, riders.length])}>
-        Add Rider
-      </button>
-      <button onClick={exportAllToClipboard}>Export All</button>
-      <input
-        type="text"
-        value={trackName}
-        onChange={(e) => setTrackName(e.target.value)}
-        placeholder="Track Name"
-        className="timer-input"
-      />
+    <>
+      <header className="fixed-header">
+        <button
+          className="add-rider-button"
+          onClick={() => setRiders([...riders, riders.length])}
+          title-text="Add Rider"
+        >
+          +
+        </button>
 
-      <div className="timer-grid">
-        {riders.map((id) => (
-          <TimerCard key={id} onExport={handleExport} />
-        ))}
+        <input
+          type="text"
+          value={trackName}
+          onChange={(e) => setTrackName(e.target.value)}
+          placeholder="Track Name"
+          className="timer-input"
+        />
+        <button onClick={exportAllToClipboard}>Export All</button>
+      </header>
+
+      <div className="timer-grid timer-scroll">
+        <div className={`timer-grid ${riders.length > 1 ? 'multi' : 'single'}`}>
+          {riders.map((id) => (
+            <TimerCard key={id} onExport={handleExport} />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 export default TimerDashboard;

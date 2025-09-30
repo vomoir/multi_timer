@@ -3,11 +3,9 @@ import './styles.css'; // or whatever your stylesheet is named
 
 function App() {
   return (
-    <>
-      <main>
-        <TimerDashboard />
-      </main>
-    </>
+    <main>
+      <TimerDashboard />
+    </main>
   );
 }
 

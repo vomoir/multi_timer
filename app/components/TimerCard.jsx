@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
+import useTimerStore from '../store/timerStore';
 
-const TimerCard = ({ onExport }) => {
+const TimerCard = ({ onExport, stopSignal, trackName }) => {
   const [isRunning, setIsRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [hasStopped, setHasStopped] = useState(false);
@@ -22,6 +23,9 @@ const TimerCard = ({ onExport }) => {
     )}.${hundredths}`;
   };
 
+  // Example: Add a rider
+  const addRider = useTimerStore((state) => state.addRider);
+
   const [timeDisplayClass, setTimeDisplayClass] = useState('');
   const [flipClass, setFlipClass] = useState('');
 
@@ -37,22 +41,23 @@ const TimerCard = ({ onExport }) => {
   const stopTimer = () => {
     clearInterval(intervalRef.current);
     setIsRunning(false);
+    const formattedTime = formatTime(elapsed);
+    const attemptNumber = attempts.length + 1;
+    const result = `Track: ${trackName || 'Unkown'}, Attempt #${attemptNumber}, ${
+      riderName || 'Unnamed Rider'
+    }, ${formattedTime}`; // <-- include track name
+
+    const updatedAttempts = [...attempts, result];
+    setAttempts(updatedAttempts);
     setHasStopped(true);
+    onExport(result); // push to dashboard
   };
 
   const resetTimer = () => {
     clearInterval(intervalRef.current);
-    const formattedTime = formatTime(elapsed);
-    const attemptNumber = attempts.length + 1;
-    const result = `Attempt #${attemptNumber}, ${
-      riderName || 'Unnamed Rider'
-    }, ${trackName || 'Unknown Track'}, ${formattedTime}`;
-    const updatedAttempts = [...attempts, result];
-    setAttempts(updatedAttempts);
     setElapsed(0);
     setIsRunning(false);
     setHasStopped(false);
-    onExport(result); // push to dashboard
   };
 
   const buttonLabel = isRunning ? 'Stop' : hasStopped ? 'Reset' : 'Go';
@@ -65,12 +70,24 @@ const TimerCard = ({ onExport }) => {
     }
   }, [elapsed]);
 
+  useEffect(() => {
+    if (isRunning) {
+      stopTimer();
+    }
+    // eslint-disable-next-line
+  }, [stopSignal]);
+
   return (
     <div className="timer-card">
       <input
         type="text"
         value={riderName}
         onChange={(e) => setRiderName(e.target.value)}
+        onBlur={() => {
+          if (riderName.trim()) {
+            addRider({ id: riderName.trim(), name: riderName.trim() });
+          }
+        }}
         placeholder="Rider Name"
         className="timer-input"
       />
@@ -87,6 +104,7 @@ const TimerCard = ({ onExport }) => {
           else startTimer();
         }}
       >
+        <i className="fa-solid fa-stopwatch" style={{ marginRight: 6 }}></i>
         {buttonLabel}
       </button>
       <div className="attempts-log">

@@ -1,14 +1,19 @@
 .fixed-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   background-color: #fff;
   z-index: 10;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #ccc;
+  justify-content: flex-start;
+  border-top: 1px solid #ccc;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  gap: 0.5rem;
 }
 
 .timer-grid {
@@ -41,24 +46,21 @@
   background: #222;
   color: white;
   border-radius: 12px;
-  padding: 2rem;
+  padding: 0.5rem;
   font-size: 1.5rem;
+  border: 1px solid red;
 }
 
 .timer-card {
   cursor: pointer;
   transition: background 0.2s ease;
+  background: #111;
+  color: white;
+  border-radius: 12px;
+  text-align: center;
 }
 .timer-card:hover {
   background: #333;
-}
-
-.timer-card {
-  background: #111;
-  color: white;
-  padding: 1rem;
-  border-radius: 12px;
-  text-align: center;
 }
 
 .timer-input {
@@ -131,4 +133,59 @@
 /* Optional hover effect */
 .add-rider-button:hover {
   transform: scale(1.1);
+}
+
+.generic-button {
+  padding: 0.6rem 1.4rem;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 0.5rem;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.generic-button:hover,
+.generic-button:focus {
+  background: #0056b3;
+  transform: translateY(-2px) scale(1.04);
+  outline: none;
+}
+
+.close-report-button {
+  padding: 0.6rem 1.4rem;
+  background: #eb8dd3;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 0.5rem;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.close-report-button:hover,
+.close-report-button:focus {
+  background: #d78cbf;
+  transform: translateY(-2px) scale(1.04);
+  outline: none;
+}
+.button-container {
+  display: flex;
+}
+
+.stop-all-button {
+  background: #e53935; /* red */
+}
+.stop-all-button:hover,
+.stop-all-button:focus {
+  background: #b71c1c;
 }

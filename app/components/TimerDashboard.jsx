@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import useTimerStore from '../store/timerStore';
 import TimerCard from './TimerCard';
+import SummaryPanel from './summaryPanel';
+// import SummaryPanel from './SummaryPanel';
 
 const TimerDashboard = () => {
   const [reportTimestamp, setReportTimestamp] = useState('');
@@ -11,6 +13,7 @@ const TimerDashboard = () => {
   const [trackName, setTrackName] = useState('');
   const [showReport, setShowReport] = useState(false);
   const [stopSignal, setStopSignal] = useState(0);
+  const [resetSignal, setResetSignal] = useState(0);
 
   useEffect(() => {
     const saved = localStorage.getItem('riderAttempts');
@@ -20,11 +23,6 @@ const TimerDashboard = () => {
   useEffect(() => {
     localStorage.setItem('riderAttempts', JSON.stringify(allAttempts));
   }, [allAttempts]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('riderAttempts');
-    if (saved) setAllAttempts(JSON.parse(saved));
-  }, []);
 
   const handleExport = (result) => {
     setAllAttempts((prev) => [...prev, result]);
@@ -56,6 +54,30 @@ const TimerDashboard = () => {
           ? allAttempts.join('\n')
           : 'No attempts recorded yet.'}
       </pre>
+      <button
+        className="close-report-button"
+        onClick={() => setShowReport(false)}
+      >
+        Close
+      </button>
+      <SummaryPanel />
+    </div>
+  );
+
+  const renderStatsReport = () => (
+    <div className="report-modal">
+      <h2>Day's Event Report</h2>
+      <div
+        style={{ fontSize: '0.95rem', color: '#888', marginBottom: '0.5rem' }}
+      >
+        Generated: {reportTimestamp}
+      </div>
+      <pre>
+        {allAttempts.length
+          ? allAttempts.join('\n')
+          : 'No attempts recorded yet.'}
+      </pre>
+      <SummaryPanel stats={stats} />
       <button
         className="close-report-button"
         onClick={() => setShowReport(false)}
@@ -115,6 +137,20 @@ const TimerDashboard = () => {
         >
           <i className="fa-solid fa-hand" style={{ marginRight: 6 }}></i>
         </button>
+        <button
+          className="generic-button reset-all-button"
+          onClick={() => setResetSignal((prev) => prev + 1)}
+          title="Reset all timers"
+        >
+          <i className="fa-solid fa-stopwatch" style={{ marginRight: 6 }}></i>
+        </button>
+        <button
+          className="generic-button save-all-button"
+          onClick={() => setStopSignal((prev) => prev + 1)}
+          title="Save all events"
+        >
+          <i className="fa-solid fa-save" style={{ marginRight: 6 }}></i>
+        </button>
       </header>
 
       <div className="timer-scroll">
@@ -124,6 +160,7 @@ const TimerDashboard = () => {
               key={id}
               onExport={handleExport}
               stopSignal={stopSignal}
+              resetSignal={resetSignal}
               trackName={trackName}
             />
           ))}

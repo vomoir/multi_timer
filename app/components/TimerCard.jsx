@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import useTimerStore from '../store/timerStore';
 
-const TimerCard = ({ onExport, stopSignal, trackName }) => {
+const TimerCard = ({ onExport, stopSignal, resetSignal, trackName }) => {
   const [isRunning, setIsRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [hasStopped, setHasStopped] = useState(false);
@@ -77,6 +77,13 @@ const TimerCard = ({ onExport, stopSignal, trackName }) => {
     // eslint-disable-next-line
   }, [stopSignal]);
 
+  useEffect(() => {
+    if (!isRunning) {
+      resetTimer();
+    }
+    // eslint-disable-next-line
+  }, [resetSignal]);
+
   return (
     <div className="timer-card">
       <input
@@ -107,6 +114,7 @@ const TimerCard = ({ onExport, stopSignal, trackName }) => {
         <i className="fa-solid fa-stopwatch" style={{ marginRight: 6 }}></i>
         {buttonLabel}
       </button>
+
       <div className="attempts-log">
         {attempts.map((line, i) => (
           <div key={i}>{line}</div>
